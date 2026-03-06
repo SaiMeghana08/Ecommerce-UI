@@ -3,10 +3,13 @@ import { UserService } from '../../Services/user-service';
 import { FormsModule, NgForm } from '@angular/forms';
 import { AuthStorage } from '../../Services/auth-storage';
 import { Router } from '@angular/router';
-
+import {MatFormFieldModule} from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
+import {MatButtonModule} from '@angular/material/button';
 @Component({
   selector: 'app-login',
-  imports: [FormsModule],
+  imports: [FormsModule,MatFormFieldModule, MatInputModule, MatIconModule, MatButtonModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })

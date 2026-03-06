@@ -1,39 +1,13 @@
 
+<mat-toolbar color="primary">
+  <span>JWTAuth</span>
+  <span class="spacer"></span>
+  <button mat-button routerLink="/admin" *ngIf="isMatch(['Admin'])">Admin</button>
+  <button mat-button routerLink="/user" *ngIf="isMatch(['User'])">User</button>
+  <button mat-button (click)="onClick()" *ngIf="!isLoggedIn()">Login</button>
+  <button mat-button (click)="onLogout()" *ngIf="isLoggedIn()">Logout</button>
+</mat-toolbar>
 
-
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="/home">JWTAuth</a>
-    <button
-      class="navbar-toggler"
-      type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#navbarSupportedContent"
-      aria-controls="navbarSupportedContent"
-      aria-expanded="false"
-      aria-label="Toggle navigation"
-    >
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" routerLink="/admin"
-            *ngIf="isMatch(['Admin'])">Admin</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" routerLink="/user"
-            *ngIf="isMatch(['User'])">User</a>
-        </li>
-      </ul>
-    </div>
-    
-    <button *ngIf="!isLoggedIn()"type="button" class="btn btn-success" (click)="onClick()">
-      Login
-    </button>
-    <button *ngIf="isLoggedIn()" type="button" class="btn btn-danger" (click)="onLogout()">
-      Logout
-    </button>
-    
-  </div>
-</nav>
+<mat-toolbar>
+  <button mat-button routerLink="/ProductForm">Add Product</button>
+</mat-toolbar>
