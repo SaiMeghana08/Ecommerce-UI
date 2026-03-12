@@ -1,0 +1,26 @@
+mat-grid-tile{
+    border:2px solid #ccc;
+    padding:2px;
+}
+.remove-item{
+    position:absolute;
+    top:10px;
+    right:10px;
+    background-color:#f00;
+    color:#fff;
+    border-radius:50%;
+    width:15px;
+    height:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+}
+
+.drag-box{
+    border: 2px dashed #ccc;
+    padding: 20px;
+    text-align: center;
+    color: #999;
+    margin-bottom: 20px;    
+}

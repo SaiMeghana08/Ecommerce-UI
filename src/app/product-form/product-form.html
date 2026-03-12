@@ -35,7 +35,22 @@
       </form>
       </div>
       <div class="col-6">
+        <div>
         <span>Image</span>
+        <input type="file" style="display:none;" value="select" (change)="fileSelected($event)" multiple class="form-control" #fileInput/>
+        </div>
+        <div class="mt-4">
+          <div class="drag-box" appDrag (filesDropped)="onFileDropped($event)">
+            <span>Drag and drop images here or 
+              <a (click)="fileInput.click()" style="color:blueviolet;text-decoration: underline;cursor:pointer" >Browse</a> here</span>
+          </div>
+          <mat-grid-list cols="4" rowHeight="1:1">
+            <mat-grid-tile *ngFor="let img of Product.image let i = index">
+              <span class="remove-item" (click)="change(i)">x</span>
+              <img [src]="img.url" alt="Image Preview" class="w-50 h-50 object-fit-cover"/>
+            </mat-grid-tile>
+          </mat-grid-list>
+        </div>
       </div>
     </div>
   </div>

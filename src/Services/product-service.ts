@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Product } from '../app/model/Product.model';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -8,13 +9,19 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 export class ProductService {
   URL='http://localhost:9090';
   constructor(private Http: HttpClient) {}
-  createProduct(product: Product) {
+  createProduct(formData: FormData) {
     const token = localStorage.getItem('token');
 
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`,
     });
 
-    return this.Http.post(`${this.URL}/createProduct`, product, { headers });
+    return this.Http.post(`${this.URL}/createProduct`, formData, { headers });
+  }
+  getAllProds():any{
+    return this.Http.get(`${this.URL}/getProd`);
+  }
+  deleteProd(id:number):any{
+    return this.Http.delete(`${this.URL}/delete/${id}`);
   }
 }
