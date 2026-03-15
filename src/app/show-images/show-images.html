@@ -1,0 +1,15 @@
+<div class="dialog-container">
+
+  <mat-grid-list cols="3" rowHeight="1:1" class="m-4">
+    <mat-grid-tile *ngFor="let image of data.image">
+      <div class="img-size">
+      <img [src]="image.url" />
+      </div>
+    </mat-grid-tile>
+  </mat-grid-list>
+
+  <div class="button-area">
+    <button mat-raised-button color="primary" (click)="close()">Close</button>
+  </div>
+
+</div>

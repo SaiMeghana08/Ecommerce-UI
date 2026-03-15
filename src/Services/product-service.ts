@@ -24,4 +24,7 @@ export class ProductService {
   deleteProd(id:number):any{
     return this.Http.delete(`${this.URL}/delete/${id}`);
   }
+  getProdById(id:number):any{
+    return this.Http.get<Product>(`${this.URL}/product/${id}`);
+  }
 }

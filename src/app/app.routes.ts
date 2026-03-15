@@ -8,6 +8,8 @@ import { authGuard } from './Auth/auth-guard';
 import { NotFound } from './not-found/not-found';
 import { ProductForm } from './product-form/product-form';
 import { ProdTable } from './prod-table/prod-table';
+import { ProductResolve } from '../Services/product-resolve';
+import { ViewDetailsMore } from './view-details-more/view-details-more';
 
 export const routes: Routes = [
     {path:'',component:Home},
@@ -15,7 +17,8 @@ export const routes: Routes = [
     {path:'user',component:User,canActivate:[authGuard],data:{roles:['User']}},
     {path:'login',component:Login},
     {path:'NotFound',component:NotFound},
-    {path:'ProductForm',component:ProductForm,canActivate:[authGuard],data:{roles:['Admin']}},
-    {path:'AllProds',component:ProdTable},
+    {path:'ProductForm',component:ProductForm,canActivate:[authGuard],data:{roles:['Admin']},resolve:{product:ProductResolve}},
+    {path:'AllProds',component:ProdTable,canActivate:[authGuard],data:{roles:['Admin']}},
+    {path:'viewDetails',component:ViewDetailsMore,resolve:{product:ProductResolve}},
     {path:'**',redirectTo:'NotFound', pathMatch:'full'}
 ];

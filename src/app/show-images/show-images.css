@@ -1,0 +1,20 @@
+mat-grid-tile{
+    border:2px solid #ccc;
+    padding:2px;
+}
+.dialog-container{
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.button-area{
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px;
+}
+.img-size{
+  height:200px;
+  
+}

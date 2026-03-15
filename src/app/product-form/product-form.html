@@ -1,57 +1,121 @@
 <div class="container mt-5">
-  <div class="card p-2">
-    <div class="row">
-      <div class="col-6">
-        <form #ProductForm="ngForm" (ngSubmit)="onSubmit(ProductForm)">
-        <mat-form-field appearance="outline" class="w-100">
-          <mat-label>Product Name</mat-label>
-          <input matInput placeholder="Enter product name" name="product_name" [(ngModel)]="Product.product_name"/>
-          <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
-        </mat-form-field>
-        <mat-form-field appearance="outline" class="w-100">
-          <mat-label>Product Description</mat-label>
-          <input matInput placeholder="Enter product description" name="product_desc" [(ngModel)]="Product.product_desc"/>
-          <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
-        </mat-form-field>
-        <mat-form-field appearance="outline" class="w-100">
-          <mat-label>Product Price</mat-label>
-          <input matInput placeholder="Enter product price" name="actual_price" [(ngModel)]="Product.actual_price"/>
-          <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
-        </mat-form-field>
-        <mat-form-field appearance="outline" class="w-100">
-          <mat-label>Product Discount Price</mat-label>
-          <input matInput placeholder="Enter product discount price" name="discount_price" [(ngModel)]="Product.discount_price"/>
-          <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
-        </mat-form-field>
-        <mat-form-field appearance="outline" class="w-100">
-          <mat-label>Product Category</mat-label>
-          <input matInput placeholder="Enter product category" name="category" [(ngModel)]="Product.category"/>
-          <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
-        </mat-form-field>
-        <div class="d-flex justify-content-end mt-3 gap-2">
-     <button matButton="filled" type="submit">Submit</button>
-     <button matButton="filled">Clear</button>
-     </div>
-      </form>
-      </div>
-      <div class="col-6">
-        <div>
-        <span>Image</span>
-        <input type="file" style="display:none;" value="select" (change)="fileSelected($event)" multiple class="form-control" #fileInput/>
-        </div>
-        <div class="mt-4">
-          <div class="drag-box" appDrag (filesDropped)="onFileDropped($event)">
-            <span>Drag and drop images here or 
-              <a (click)="fileInput.click()" style="color:blueviolet;text-decoration: underline;cursor:pointer" >Browse</a> here</span>
+  <div class="card p-4">
+
+    <form #ProductForm="ngForm" (ngSubmit)="onSubmit(ProductForm)">
+
+      <div class="row">
+
+        <!-- LEFT SIDE : PRODUCT FORM -->
+        <div class="col-md-6">
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Product Name</mat-label>
+            <input
+              matInput
+              placeholder="Enter product name"
+              name="product_name"
+              [(ngModel)]="Product.product_name"
+            />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Product Description</mat-label>
+            <input
+              matInput
+              placeholder="Enter product description"
+              name="product_desc"
+              [(ngModel)]="Product.product_desc"
+            />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Product Price</mat-label>
+            <input
+              matInput
+              placeholder="Enter product price"
+              name="actual_price"
+              [(ngModel)]="Product.actual_price"
+            />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Discount Price</mat-label>
+            <input
+              matInput
+              placeholder="Enter discount price"
+              name="discount_price"
+              [(ngModel)]="Product.discount_price"
+            />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Category</mat-label>
+            <input
+              matInput
+              placeholder="Enter product category"
+              name="category"
+              [(ngModel)]="Product.category"
+            />
+          </mat-form-field>
+
+          <div class="d-flex gap-2 mt-3">
+            <button mat-raised-button color="primary" type="submit">
+              Submit
+            </button>
+            <button mat-raised-button color="warn" type="button">
+              Clear
+            </button>
           </div>
-          <mat-grid-list cols="4" rowHeight="1:1">
-            <mat-grid-tile *ngFor="let img of Product.image let i = index">
-              <span class="remove-item" (click)="change(i)">x</span>
-              <img [src]="img.url" alt="Image Preview" class="w-50 h-50 object-fit-cover"/>
-            </mat-grid-tile>
-          </mat-grid-list>
+
         </div>
+
+        <!-- RIGHT SIDE : IMAGE UPLOAD -->
+        <div class="col-md-6">
+
+          <span>Image</span>
+
+          <input
+            type="file"
+            hidden
+            (change)="fileSelected($event)"
+            multiple
+            #fileInput
+          />
+
+          <div class="mt-3">
+
+            <div
+              class="drag-box"
+              appDrag
+              (filesDropped)="onFileDropped($event)"
+            >
+              Drag & Drop images here or
+              <a (click)="fileInput.click()" style="cursor:pointer;color:blue;">
+                Browse
+              </a>
+            </div>
+
+            <mat-grid-list cols="4" rowHeight="1:1" class="mt-3">
+              <mat-grid-tile
+                *ngFor="let img of Product.productImages; let i = index"
+              >
+                <span class="remove-item" (click)="change(i)">x</span>
+
+                <img
+                  [src]="img.url"
+                  class="w-100 h-100 object-fit-cover"
+                />
+
+              </mat-grid-tile>
+            </mat-grid-list>
+
+          </div>
+
+        </div>
+
       </div>
-    </div>
+
+    </form>
+
   </div>
 </div>

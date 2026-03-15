@@ -1,0 +1,15 @@
+mat-grid-tile {
+  border: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.img-scale{
+    margin: auto;
+    display: flex;
+    justify-content: center;
+}
+img{
+    height: 200px;
+    width:auto;
+}

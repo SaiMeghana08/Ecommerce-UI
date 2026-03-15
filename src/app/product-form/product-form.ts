@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -12,6 +12,7 @@ import { NgFor } from '@angular/common';
 import { FileHandle } from '../model/FileHandle.model';
 import {MatGridListModule} from '@angular/material/grid-list';
 import { Drag } from "../Directives/drag";
+import { ActivatedRoute } from '@angular/router';
 @Component({
   selector: 'app-product-form',
   imports: [
@@ -27,18 +28,25 @@ import { Drag } from "../Directives/drag";
   templateUrl: './product-form.html',
   styleUrl: './product-form.css',
 })
-export class ProductForm {
+export class ProductForm implements OnInit {
   constructor(
     private productService: ProductService,
     private http: HttpClient,
-  ) {}
+    private activatedRoute: ActivatedRoute
+  ) {
+
+  }
+  ngOnInit() {
+    this.Product=this.activatedRoute.snapshot.data['product']
+  }
   Product: Product = {
+    product_id:null,
     product_name: '',
     product_desc: '',
     actual_price: 0,
     discount_price: 0,
     category: '',
-    image: [],
+    productImages: [],
   };
   onSubmit(ProductForm: NgForm) {
     const formValues = ProductForm.value;
@@ -57,7 +65,9 @@ export class ProductForm {
       (res) => console.log(res),
       (err) => console.log(err),
     );
-    ProductForm.resetForm();
+    ProductForm.reset();
+    this.Product.productImages = [];
+
   }
   formdata(product: Product): FormData {
     const formData = new FormData();
@@ -67,8 +77,8 @@ export class ProductForm {
         type: 'application/json',
       }),
     );
-    if (product.image.length > 0) {
-      product.image.forEach((img: FileHandle) => {
+    if (product.productImages.length > 0) {
+      product.productImages.forEach((img: FileHandle) => {
         formData.append('Image', img.file, img.file.name);
       });
     } else {
@@ -84,19 +94,19 @@ export class ProductForm {
       console.log('Selected file:', file);
     }
 
-    this.Product.image.push({
+    this.Product.productImages.push({
       file: file,
       url: URL.createObjectURL(file),
     });
   }
   change(index: number) {
-    this.Product.image.splice(index, 1);
+    this.Product.productImages.splice(index, 1);
   }
 
   onFileDropped(files: FileHandle[]) {
 
   for (const file of files) {
-    this.Product.image.push(file);
+    this.Product.productImages.push(file);
   }
 
 }

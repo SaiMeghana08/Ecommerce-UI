@@ -11,5 +11,5 @@
 <mat-toolbar>
   <button mat-button routerLink="/">Home</button>
   <button mat-button routerLink="/ProductForm" *ngIf="isMatch(['Admin'])">Add Product</button>
-  <button mat-button routerLink="/AllProds" *ngIf="isLoggedIn()">All Products</button>
+  <button mat-button routerLink="/AllProds" *ngIf="isMatch(['Admin'])">All Products</button>
 </mat-toolbar>
