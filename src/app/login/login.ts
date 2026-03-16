@@ -38,4 +38,7 @@ export class Login {
     });
     loginForm.reset();
   }
+  createAccount(){
+    this.router.navigate(['/createAccount']);
+  }
 }

@@ -1,22 +1,41 @@
 <div class="container">
-  <h2>Login Form</h2>
-  <form (ngSubmit)="login(loginForm)" #loginForm="ngForm">
-    <div class="form-group">
-      <mat-form-field appearance="fill" class="w-100">
-        <mat-label>Username</mat-label>
-        <input matInput placeholder="Enter username"  id="username" name="username"  ngModel/>
-        <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
-        <!-- <mat-hint>Hint</mat-hint> -->
-      </mat-form-field>
-      <mat-form-field appearance="fill" class="w-100">
-        <mat-label>Password </mat-label>
-        <input type="password" matInput placeholder="Enter password"  id="password" name="password"  ngModel/>
-        <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
-        <!-- <mat-hint>Hint</mat-hint> -->
-      </mat-form-field>
-      <button matButton="filled">Login</button>
+  
+  <div class="card p-4">
+    <h2>Login Form</h2>
+    <form (ngSubmit)="login(loginForm)" #loginForm="ngForm">
+      <div class="form-group mt-4">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Username</mat-label>
+          <input
+            matInput
+            placeholder="Enter username"
+            id="username"
+            name="username"
+            ngModel
+          />
+          <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+          <!-- <mat-hint>Hint</mat-hint> -->
+        </mat-form-field>
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Password </mat-label>
+          <input
+            type="password"
+            matInput
+            placeholder="Enter password"
+            id="password"
+            name="password"
+            ngModel
+          />
+          <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+          <!-- <mat-hint>Hint</mat-hint> -->
+        </mat-form-field>
+        <div
+          style="display: flex; justify-content: center; align-items: center"
+        >
+          <button matButton="filled">Login</button><br />
+        </div>
 
-      <!-- <label for="username">Username:</label>
+        <!-- <label for="username">Username:</label>
       <input
         type="text"
         class="form-control"
@@ -36,11 +55,18 @@
         required
         ngModel
       /> -->
-    </div>
-    <!-- <div class="container mt-2">
+      </div>
+      <!-- <div class="container mt-2">
       <div class="text-center">
         <button type="submit" class="btn btn-success">Submit</button>
       </div>
     </div> -->
-  </form>
+    </form>
+  </div>
+  <div
+    class="mt-2"
+    style="display: flex; justify-content: center; align-items: center"
+  >
+    <button mat-button (click)="createAccount()">create account</button>
+  </div>
 </div>

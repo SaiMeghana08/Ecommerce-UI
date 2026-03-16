@@ -1,0 +1,86 @@
+<div class="container">
+  <div class="card p-4">
+    <form #OrderForm="ngForm" (ngSubmit)="onSubmit(OrderForm)">
+      <div class="row">
+        <div class="col-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Full Name</mat-label>
+            <input
+              matInput
+              placeholder="Enter Full name"
+              name="fullName"
+              [(ngModel)]="OrderDetails.fullName"
+            />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Address</mat-label>
+            <input
+              matInput
+              placeholder="Enter Address"
+              name="fullAddress"
+              [(ngModel)]="OrderDetails.fullAddress"
+            />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Contact Number</mat-label>
+            <input
+              matInput
+              placeholder="Enter contact number"
+              name="contactNumber"
+              [(ngModel)]="OrderDetails.contactNumber"
+            />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Alternate Contact Number</mat-label>
+            <input
+              matInput
+              placeholder="Enter alternate number"
+              name="alternateContactNumber"
+              [(ngModel)]="OrderDetails.alternateContactNumber"
+            />
+          </mat-form-field>
+        </div>
+        <div class="col-6">
+          <table class="table p-4">
+            <thead class="thead">
+              <td>Name</td>
+              <td>Quantity</td>
+              <td>Price</td>
+              <td>Total</td>
+            </thead>
+            <tbody class="tbody">
+              <tr *ngFor="let p of productDetails">
+                <td>{{p.product_name}}</td>
+                <td>{{p.discount_price}}</td>
+                <td>
+                  <select
+                    [ngModel]="getQuantity(p.product_id!)"
+                    name="quantity{{p.product_id}}"
+                    class="form-select"
+                    (change)="onQuantityChange(valueSelect.value,p.product_id!)"
+                    #valueSelect
+                  >
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                </td>
+                <td>{{totalCalculate(p.product_id!,p.discount_price)}}</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td></td>
+                <td>Total</td>
+                <td>{{grandTotal()}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="div-img">
+        <button mat-raised-button class="btn-lg">Place Order</button>
+      </div>
+    </form>
+  </div>
+</div>

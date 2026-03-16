@@ -10,6 +10,10 @@ import { ProductForm } from './product-form/product-form';
 import { ProdTable } from './prod-table/prod-table';
 import { ProductResolve } from '../Services/product-resolve';
 import { ViewDetailsMore } from './view-details-more/view-details-more';
+import { PlaceOrder } from './place-order/place-order';
+import { OrderResolve } from './order-resolve';
+import { OrderConfirm } from './order-confirm/order-confirm';
+import { CreateAccount } from './create-account/create-account';
 
 export const routes: Routes = [
     {path:'',component:Home},
@@ -20,5 +24,8 @@ export const routes: Routes = [
     {path:'ProductForm',component:ProductForm,canActivate:[authGuard],data:{roles:['Admin']},resolve:{product:ProductResolve}},
     {path:'AllProds',component:ProdTable,canActivate:[authGuard],data:{roles:['Admin']}},
     {path:'viewDetails',component:ViewDetailsMore,resolve:{product:ProductResolve}},
+    {path:'placeOrder',component:PlaceOrder,canActivate:[authGuard],data:{roles:['User']},resolve:{productDetails:OrderResolve}},
+    {path:'orderConfirm',component:OrderConfirm,canActivate:[authGuard],data:{roles:['User']}},
+    {path:'createAccount',component:CreateAccount},
     {path:'**',redirectTo:'NotFound', pathMatch:'full'}
 ];

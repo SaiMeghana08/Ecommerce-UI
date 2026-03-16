@@ -40,7 +40,7 @@ export class ProductForm implements OnInit {
     this.Product=this.activatedRoute.snapshot.data['product']
   }
   Product: Product = {
-    product_id:null,
+    product_id:0,
     product_name: '',
     product_desc: '',
     actual_price: 0,
