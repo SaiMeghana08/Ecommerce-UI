@@ -34,11 +34,11 @@ export class ProductResolve implements Resolve<any> {
   }
   getProdDetails() {
     return {
-      product_id:null,
-      product_name: '',
-      product_desc: '',
-      actual_price: 0,
-      discount_price: 0,
+      productId:null,
+      productName: '',
+      productDesc: '',
+      actualPrice: 0,
+      discountPrice: 0,
       category: '',
       productImages: [],
     };

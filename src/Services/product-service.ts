@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Product } from '../app/model/Product.model';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { OrderDetails } from '../app/model/Order-Details.model';
 
@@ -19,8 +19,13 @@ export class ProductService {
 
     return this.Http.post(`${this.URL}/createProduct`, formData, { headers });
   }
-  getAllProds(): any {
-    return this.Http.get(`${this.URL}/getProd`);
+  getAllProds(pageSize:number,pageIndex:number,keyword:string): any {
+      const params = new HttpParams()
+    .set('page', pageIndex.toString())
+    .set('size', pageSize.toString())
+    .set('searchKey',keyword)
+  return this.Http.get<any>('http://localhost:9090/getProd', { params });
+    
   }
   deleteProd(id: number): any {
     return this.Http.delete(`${this.URL}/delete/${id}`);

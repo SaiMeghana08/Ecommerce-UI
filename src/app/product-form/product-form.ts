@@ -10,8 +10,8 @@ import { Product } from '../model/Product.model';
 import { HttpClient } from '@angular/common/http';
 import { NgFor } from '@angular/common';
 import { FileHandle } from '../model/FileHandle.model';
-import {MatGridListModule} from '@angular/material/grid-list';
-import { Drag } from "../Directives/drag";
+import { MatGridListModule } from '@angular/material/grid-list';
+import { Drag } from '../Directives/drag';
 import { ActivatedRoute } from '@angular/router';
 @Component({
   selector: 'app-product-form',
@@ -23,8 +23,8 @@ import { ActivatedRoute } from '@angular/router';
     FormsModule,
     NgFor,
     MatGridListModule,
-    Drag
-],
+    Drag,
+  ],
   templateUrl: './product-form.html',
   styleUrl: './product-form.css',
 })
@@ -32,29 +32,28 @@ export class ProductForm implements OnInit {
   constructor(
     private productService: ProductService,
     private http: HttpClient,
-    private activatedRoute: ActivatedRoute
-  ) {
-
-  }
+    private activatedRoute: ActivatedRoute,
+  ) {}
+  
   ngOnInit() {
-    this.Product=this.activatedRoute.snapshot.data['product']
+    this.Product = this.activatedRoute.snapshot.data['product'];
   }
   Product: Product = {
-    product_id:0,
-    product_name: '',
-    product_desc: '',
-    actual_price: 0,
-    discount_price: 0,
+    productId: null,
+    productName: '',
+    productDesc: '',
+    actualPrice: 0,
+    discountPrice: 0,
     category: '',
     productImages: [],
   };
   onSubmit(ProductForm: NgForm) {
     const formValues = ProductForm.value;
 
-    this.Product.product_name = formValues.product_name;
-    this.Product.product_desc = formValues.product_desc;
-    this.Product.actual_price = formValues.actual_price;
-    this.Product.discount_price = formValues.discount_price;
+    this.Product.productName = formValues.product_name;
+    this.Product.productDesc = formValues.product_desc;
+    this.Product.actualPrice = formValues.actual_price;
+    this.Product.discountPrice = formValues.discount_price;
     this.Product.category = formValues.category;
 
     console.log(this.Product);
@@ -67,7 +66,6 @@ export class ProductForm implements OnInit {
     );
     ProductForm.reset();
     this.Product.productImages = [];
-
   }
   formdata(product: Product): FormData {
     const formData = new FormData();
@@ -104,10 +102,9 @@ export class ProductForm implements OnInit {
   }
 
   onFileDropped(files: FileHandle[]) {
-
-  for (const file of files) {
-    this.Product.productImages.push(file);
+    for (const file of files) {
+      this.Product.productImages.push(file);
+    }
   }
-
-}
+  
 }

@@ -36,10 +36,10 @@ export class PlaceOrder implements OnInit {
     this.productDetails = this.ActivatedRoute.snapshot.data['productDetails'];
     console.log(this.productDetails);
     this.productDetails.forEach((x) => {
-      if (x.product_id !== null) {
+      if (x.productId !== null) {
         this.OrderDetails.orderQuantities.push(
           {
-            productId: x.product_id,
+            productId: x.productId,
             quantity: 1
           }
         );
@@ -88,7 +88,7 @@ export class PlaceOrder implements OnInit {
     let grandTotal=0;
     this.OrderDetails.orderQuantities.forEach(
       (productQuantity)=>{
-        const price=this.productDetails.filter(product=>product.product_id===productQuantity.productId)[0].discount_price;
+        const price=this.productDetails.filter(product=>product.productId===productQuantity.productId)[0].discountPrice;
         grandTotal=grandTotal+price*productQuantity.quantity;
       }
     )

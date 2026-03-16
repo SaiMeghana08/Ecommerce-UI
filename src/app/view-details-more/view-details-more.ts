@@ -13,13 +13,13 @@ import { MatButtonModule } from '@angular/material/button';
 export class ViewDetailsMore implements OnInit {
   productSelectedIndex = 0;
   Product: Product = {
-    product_id: 0,
-    product_name: '',
-    product_desc: '',
-    actual_price: 0,
-    discount_price: 0,
+    productId: null,
+    productName: '',
+    productDesc: '',
+    actualPrice: 0,
+    discountPrice: 0,
     category: '',
-    productImages: [],
+    productImages: []
   };
   constructor(
     private activatedRoute: ActivatedRoute,

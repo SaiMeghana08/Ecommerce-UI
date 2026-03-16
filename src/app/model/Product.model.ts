@@ -1,11 +1,11 @@
 import { FileHandle } from "./FileHandle.model";
 
 export interface Product {
-    product_id: number | null
-    product_name: string;
-    product_desc: string;
-    actual_price: number;
-    discount_price: number;
+    productId: number | null
+    productName: string;
+    productDesc: string;
+    actualPrice: number;
+    discountPrice: number;
     category: string;
     productImages:FileHandle[],
 }

@@ -1,26 +1,42 @@
 <div class="container mt-4">
+   <mat-form-field appearance="fill" class="w-100">
+    <mat-label>Keyword</mat-label>
+    <input
+      matInput
+      #searchKeyword
+      (keyup)="search(searchKeyword.value)"
+      name="searchKey"
+      placeholder="Keyword"
+    />
+  </mat-form-field>
   <mat-grid-list cols="4" rowHeight="3:4" gutterSize="10">
     <mat-grid-tile *ngFor="let p of productDetails">
         <div class="row img-scale">
             <img [src]="p.productImages[0].url" >
         
        <div class="mt-3">
-        <p><b>{{p.product_name}}</b></p>
+        <p><b>{{p.productName}}</b></p>
        </div>
        <div class="mt-1">
-        <p style="white-space: inherit; height: 50px; width:auto; overflow: hidden; text-overflow: ellipsis;">{{p.product_desc}} lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum 
+        <p style="white-space: inherit; height: 50px; width:auto; overflow: hidden; text-overflow: ellipsis;">{{p.productDesc}} lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum lorem epsum 
         </p>
        </div>
        <div class="mt-2">
-        <p><span  style="text-decoration: line-through;">{{p.actual_price}} </span>&nbsp;  {{p.discount_price}} </p>
+        <p><span  style="text-decoration: line-through;">{{p.actualPrice}} </span>&nbsp;  {{p.discountPrice}} </p>
            
        </div>
        <div style="display:flex; justify-content: end;">
-        <button matButton="filled" (click)="viewPath(p.product_id)">View</button>
+        <button matButton="filled" (click)="viewPath(p.productId)">View</button>
        </div>
         
        </div>
     </mat-grid-tile>
     
   </mat-grid-list>
+   <mat-paginator
+    [length]="totalProducts"
+    [pageSize]="8"
+    (page)="pageChange($event)"
+  >
+  </mat-paginator>
 </div>

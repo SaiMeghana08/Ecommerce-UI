@@ -50,14 +50,14 @@
             </thead>
             <tbody class="tbody">
               <tr *ngFor="let p of productDetails">
-                <td>{{p.product_name}}</td>
-                <td>{{p.discount_price}}</td>
+                <td>{{p.productName}}</td>
+                <td>{{p.discountPrice}}</td>
                 <td>
                   <select
-                    [ngModel]="getQuantity(p.product_id!)"
-                    name="quantity{{p.product_id}}"
+                    [ngModel]="getQuantity(p.productId!)"
+                    name="quantity{{p.productId}}"
                     class="form-select"
-                    (change)="onQuantityChange(valueSelect.value,p.product_id!)"
+                    (change)="onQuantityChange(valueSelect.value,p.productId!)"
                     #valueSelect
                   >
                     <option value="1">1</option>
@@ -66,7 +66,7 @@
                     <option value="4">4</option>
                   </select>
                 </td>
-                <td>{{totalCalculate(p.product_id!,p.discount_price)}}</td>
+                <td>{{totalCalculate(p.productId!,p.discountPrice)}}</td>
               </tr>
               <tr>
                 <td></td>

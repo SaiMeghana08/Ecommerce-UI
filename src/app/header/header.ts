@@ -7,6 +7,8 @@ import { UserService } from '../../Services/user-service';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { map } from 'rxjs';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import { ProductService } from '../../Services/product-service';
 @Component({
   selector: 'app-header',
   imports: [
@@ -15,11 +17,13 @@ import { map } from 'rxjs';
     CommonModule,
     MatToolbarModule,
     MatButtonModule,
+    MatFormFieldModule
   ],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
 export class Header {
+  
   onLogout() {
     this.authStorage.clear();
     this.router.navigate(['/']);
@@ -28,6 +32,7 @@ export class Header {
     private router: Router,
     private authStorage: AuthStorage,
     private userService: UserService,
+    private productService:ProductService
   ) {}
   onClick() {
     this.router.navigate(['/login']);
@@ -38,4 +43,6 @@ export class Header {
   isMatch(allowedRoles: string[]): boolean {
     return this.userService.isRoleMatch(allowedRoles);
   }
+  
+ 
 }
