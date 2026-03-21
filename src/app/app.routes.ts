@@ -14,6 +14,7 @@ import { PlaceOrder } from './place-order/place-order';
 import { OrderResolve } from './order-resolve';
 import { OrderConfirm } from './order-confirm/order-confirm';
 import { CreateAccount } from './create-account/create-account';
+import { CartDetails } from './cart-details/cart-details';
 
 export const routes: Routes = [
     {path:'',component:Home},
@@ -27,5 +28,6 @@ export const routes: Routes = [
     {path:'placeOrder',component:PlaceOrder,canActivate:[authGuard],data:{roles:['User']},resolve:{productDetails:OrderResolve}},
     {path:'orderConfirm',component:OrderConfirm,canActivate:[authGuard],data:{roles:['User']}},
     {path:'createAccount',component:CreateAccount},
+    {path:'cart',component:CartDetails},
     {path:'**',redirectTo:'NotFound', pathMatch:'full'}
 ];

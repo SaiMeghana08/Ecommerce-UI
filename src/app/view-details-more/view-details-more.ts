@@ -4,6 +4,8 @@ import { Product } from '../model/Product.model';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
+import { ProductService } from '../../Services/product-service';
+import { CartService } from '../../Services/cart-service';
 @Component({
   selector: 'app-view-details-more',
   imports: [MatGridListModule, CommonModule, MatButtonModule],
@@ -24,6 +26,8 @@ export class ViewDetailsMore implements OnInit {
   constructor(
     private activatedRoute: ActivatedRoute,
     private router: Router,
+    private productService:ProductService,
+    private cartService:CartService
   ) {}
   ngOnInit() {
     this.Product = this.activatedRoute.snapshot.data['product'];
@@ -40,5 +44,15 @@ export class ViewDetailsMore implements OnInit {
         productId: productId,
       },
     });
+  }
+  addtocart(productId:any){
+    this.cartService.addtocart(productId).subscribe(
+      (res)=>{
+        console.log(res);
+      },
+      (err)=>{
+        console.log(err);
+      }
+    )
   }
 }

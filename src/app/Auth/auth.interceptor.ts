@@ -9,7 +9,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     const router = inject(Router);
   const authStorage = inject(AuthStorage);
   const token = authStorage.getToken();
-
+  console.log("Token:", token);
+  console.log("Interceptor is running");
   if (token) {
     const cloned = req.clone({
       setHeaders: {

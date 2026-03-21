@@ -49,4 +49,5 @@ export class ProductService {
   registerUser(registerData:any){
     return this.Http.post(`${this.URL}`+"/registerUser",registerData);
   }
+  
 }
