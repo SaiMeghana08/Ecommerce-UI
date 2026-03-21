@@ -32,8 +32,10 @@ export class PlaceOrder implements OnInit {
     private ActivatedRoute: ActivatedRoute,
     private router:Router
   ) {}
+  isSingleOrder:boolean=false;
   ngOnInit() {
     this.productDetails = this.ActivatedRoute.snapshot.data['productDetails'];
+    this.isSingleOrder = this.ActivatedRoute.snapshot.paramMap.get("isSingleOrder") === 'true';
     console.log(this.productDetails);
     this.productDetails.forEach((x) => {
       if (x.productId !== null) {
@@ -56,7 +58,7 @@ export class PlaceOrder implements OnInit {
   };
   onSubmit(OrderForm: NgForm) {
     console.log(this.OrderDetails);
-    this.productService.placeOrder(this.OrderDetails).subscribe(
+    this.productService.placeOrder(this.OrderDetails,this.isSingleOrder).subscribe(
       (res) => {
         OrderForm.reset();
         this.router.navigate(["/orderConfirm"]);

@@ -15,6 +15,8 @@ import { OrderResolve } from './order-resolve';
 import { OrderConfirm } from './order-confirm/order-confirm';
 import { CreateAccount } from './create-account/create-account';
 import { CartDetails } from './cart-details/cart-details';
+import { OrdersList } from './orders-list/orders-list';
+import { OrdersListAdmin } from './orders-list-admin/orders-list-admin';
 
 export const routes: Routes = [
     {path:'',component:Home},
@@ -29,5 +31,7 @@ export const routes: Routes = [
     {path:'orderConfirm',component:OrderConfirm,canActivate:[authGuard],data:{roles:['User']}},
     {path:'createAccount',component:CreateAccount},
     {path:'cart',component:CartDetails},
+    {path:'orders',component:OrdersList,canActivate:[authGuard],data:{roles:['User']}},
+    {path:'AllOrders',component:OrdersListAdmin,canActivate:[authGuard],data:{roles:['Admin']}},
     {path:'**',redirectTo:'NotFound', pathMatch:'full'}
 ];

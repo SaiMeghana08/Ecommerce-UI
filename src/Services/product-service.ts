@@ -33,13 +33,8 @@ export class ProductService {
   getProdById(id: number): any {
     return this.Http.get<Product>(`${this.URL}/product/${id}`);
   }
-  placeOrder(OrderDetails: OrderDetails) {
-    const token = localStorage.getItem('token');
-
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`,
-    });
-    return this.Http.post(`${this.URL}/placeOrder`, OrderDetails, { headers });
+  placeOrder(OrderDetails: OrderDetails,isSingleOrder:any) {
+    return this.Http.post(`${this.URL}/placeOrder/${isSingleOrder}`,OrderDetails);
   }
   getProductDetails(singleOrder: boolean, productId: number) {
     return this.Http.get<Product[]>(

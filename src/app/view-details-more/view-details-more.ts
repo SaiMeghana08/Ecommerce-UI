@@ -8,7 +8,7 @@ import { ProductService } from '../../Services/product-service';
 import { CartService } from '../../Services/cart-service';
 @Component({
   selector: 'app-view-details-more',
-  imports: [MatGridListModule, CommonModule, MatButtonModule],
+  imports: [MatGridListModule, CommonModule, MatButtonModule,CommonModule],
   templateUrl: './view-details-more.html',
   styleUrl: './view-details-more.css',
 })
@@ -23,14 +23,17 @@ export class ViewDetailsMore implements OnInit {
     category: '',
     productImages: []
   };
+  isSingleOrder:boolean=true;
   constructor(
     private activatedRoute: ActivatedRoute,
     private router: Router,
     private productService:ProductService,
     private cartService:CartService
   ) {}
+  isCartAdded:boolean=false;
   ngOnInit() {
     this.Product = this.activatedRoute.snapshot.data['product'];
+    
     console.log(this.Product);
   }
   changeIndex(index: number) {
@@ -40,7 +43,7 @@ export class ViewDetailsMore implements OnInit {
     console.log("Buy Now clicked", productId);
     this.router.navigate(['/placeOrder'], {
       queryParams: {
-        singleOrder: true,
+        singleOrder: this.isSingleOrder,
         productId: productId,
       },
     });
@@ -48,6 +51,7 @@ export class ViewDetailsMore implements OnInit {
   addtocart(productId:any){
     this.cartService.addtocart(productId).subscribe(
       (res)=>{
+        this.isCartAdded=true;
         console.log(res);
       },
       (err)=>{
