@@ -79,7 +79,14 @@
         </div>
       </div>
       <div class="div-img">
-        <button mat-raised-button class="btn-lg">Place Order</button>
+        <button
+          mat-raised-button
+          class="btn-lg"
+          type="button"
+          (click)="payNow()"
+        >
+          Pay & Place Order
+        </button>
       </div>
     </form>
   </div>
